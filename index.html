@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفسير سورة الناس</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'amiri': ['Amiri', 'serif'],
+                        'ibm': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+                    },
+                    colors: {
+                        'quran-red': '#A63A3A',
+                        'evidence-blue': '#4A90E2',
+                        'bg-light': '#F9F9FB',
+                        'bg-dark': '#1C1C1E',
+                        'card-light': '#FFFFFF',
+                        'card-dark': '#2C2C2E',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 24px -4px rgba(0, 0, 0, 0.05)',
+                        'soft-dark': '0 4px 24px -4px rgba(0, 0, 0, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            line-height: 1.8;
+        }
+
+        :root {
+            --bg-color: #F9F9FB;
+            --text-color: #1D1D1F;
+        }
+
+        html.dark :root {
+            --bg-color: #1C1C1E;
+            --text-color: #F5F5F7;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Glassmorphism Headers */
+        .glass-header {
+            background: rgba(249, 249, 251, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        html.dark .glass-header {
+            background: rgba(28, 28, 30, 0.85);
+        }
+
+        /* Details & Accordions */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .active-nav-link {
+            color: #007AFF;
+            border-bottom: 2px solid #007AFF;
+            font-weight: 600;
+        }
+        html.dark .active-nav-link {
+            color: #5AC8FA;
+            border-bottom: 2px solid #5AC8FA;
+        }
+
+        /* Responsive Text Sizes using CSS variables influenced by JS */
+        h1.page-title { font-size: clamp(28px, 4vw, 44px); }
+        .quran-main-text { font-size: clamp(31px, 4.5vw, 46px); line-height: 2; }
+        .quran-passage { font-size: clamp(26px, 3.5vw, 35px); line-height: 1.9; }
+        h2.part-heading { font-size: clamp(27px, 3.5vw, 36px); }
+        h3.section-heading { font-size: clamp(22px, 2.5vw, 28px); }
+        h4.sub-heading { font-size: clamp(18px, 2vw, 21px); }
+        .body-text { font-size: clamp(18px, 2vw, 19px); }
+        .quran-evidence { font-size: clamp(22px, 2.5vw, 27px); line-height: 1.8; }
+        .original-text { font-size: clamp(17.5px, 2vw, 18px); }
+        .nav-text { font-size: clamp(14px, 1.5vw, 16px); }
+    </style>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-gray-900 dark:text-gray-100 antialiased">
+
+    <!-- Fixed Headers Container -->
+    <div class="fixed top-0 left-0 right-0 z-50 flex flex-col shadow-sm">
+        
+        <!-- First Bar: Tools -->
+        <header class="glass-header border-b border-gray-200 dark:border-gray-800 px-4 py-3 flex justify-between items-center">
+            <h1 class="page-title font-bold text-gray-800 dark:text-gray-100 truncate w-1/3">سورة الناس</h1>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button id="btn-details" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition" aria-label="فتح/إغلاق التفاصيل اللغوية" title="التفاصيل اللغوية">
+                    <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+                </button>
+                <div class="flex items-center bg-gray-100 dark:bg-gray-800 rounded-full px-2 py-1">
+                    <button id="btn-font-inc" class="p-1.5 hover:text-blue-600 dark:hover:text-blue-400 transition" aria-label="تكبير الخط"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg></button>
+                    <button id="btn-font-reset" class="p-1.5 text-sm font-bold hover:text-blue-600 dark:hover:text-blue-400 transition" aria-label="استعادة الخط">A</button>
+                    <button id="btn-font-dec" class="p-1.5 hover:text-blue-600 dark:hover:text-blue-400 transition" aria-label="تصغير الخط"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path></svg></button>
+                </div>
+                <button id="btn-theme" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition" aria-label="تغيير المظهر">
+                    <svg id="icon-sun" class="w-5 h-5 hidden text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg id="icon-moon" class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Second Bar: Navigation -->
+        <nav class="glass-header px-4 py-2 border-b border-gray-200 dark:border-gray-800">
+            <ul class="flex items-center gap-6 overflow-x-auto hide-scrollbar whitespace-nowrap nav-text pb-1">
+                <li><a href="#part-1" class="nav-link block py-1 transition text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">البداية</a></li>
+                <li><a href="#cat-meanings" class="nav-link block py-1 transition text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">المعاني</a></li>
+                <li><a href="#cat-virtues" class="nav-link block py-1 transition text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">الفضائل</a></li>
+                <li><a href="#cat-benefits" class="nav-link block py-1 transition text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">الفوائد</a></li>
+                <li><a href="#cat-creed" class="nav-link block py-1 transition text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">العقيدة</a></li>
+                <li><a href="#part-3" class="nav-link block py-1 transition text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">النص كاملًا</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-24 flex flex-col gap-16">
+
+        <!-- Part One: مختصر التفسير -->
+        <section id="part-1" class="scroll-mt-36 flex flex-col gap-8 section-observer">
+            <h2 class="part-heading font-bold text-center text-gray-800 dark:text-gray-100 mb-4">مختصر التفسير</h2>
+            
+            <!-- Main Surah Display -->
+            <div class="bg-card-light dark:bg-card-dark rounded-3xl p-8 sm:p-12 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800 text-center">
+                <p class="font-amiri quran-main-text text-quran-red leading-loose">
+                    ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ﴾
+                </p>
+            </div>
+
+            <!-- Introductory Elements -->
+            <div class="bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-6 border border-blue-100 dark:border-blue-800/30">
+                <h3 class="section-heading font-bold text-blue-800 dark:text-blue-300 mb-3">تنبيهات وأخطاء شائعة في القراءة</h3>
+                <ul class="list-disc list-inside body-text text-gray-700 dark:text-gray-300 space-y-2">
+                    <li><strong>﴿مَلِكِ النَّاسِ﴾:</strong> تُقرأ بحذف الألف (مَلِك) باتفاق القراء، ولا تُقرأ (مالك).</li>
+                    <li><strong>الوَسواس:</strong> بفتح الواو، وليس بكسرها.</li>
+                    <li><strong>﴿مِنَ الْجِنَّةِ﴾:</strong> هي (الجِنَّة) بكسر الجيم بمعنى الجن، وليست (الجَنَّة).</li>
+                </ul>
+            </div>
+
+            <!-- Tafsir Cards -->
+            <div class="flex flex-col gap-6">
+                
+                <!-- Passage 1 -->
+                <article class="bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-8 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                    <div class="text-center mb-6">
+                        <span class="font-amiri quran-passage text-quran-red">﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ﴾</span>
+                    </div>
+                    
+                    <div class="flex flex-col gap-5 body-text">
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">المعنى</h4>
+                            <p class="text-gray-700 dark:text-gray-300">أعتصم وألتجئ إلى الله المتعهد، المربي، والمالك لجميع الناس، الصالح منهم والطالح.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">معاني الكلمات</h4>
+                            <ul class="list-none space-y-1 text-gray-700 dark:text-gray-300">
+                                <li><strong>أعوذ:</strong> أعتصم وألتجئ.</li>
+                                <li><strong>الرب:</strong> المتعهد، والمربّي، والمالك، وتجمع حق الله في الخلق، والملك، والتدبير.</li>
+                                <li><strong>الناس:</strong> جميع البشر.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">البلاغة</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                                <li><strong>الخطاب بالمفرد (قل أعوذ):</strong> ليستشعر المؤمن أنه هو المخاطب بهذا القرآن، فيعتاد تحمل مسؤولية نجاة نفسه وتحصينها بالالتجاء إلى الله.</li>
+                                <li><strong>إضافة الرب إلى الناس:</strong> ليحس المخاطب أنه من هؤلاء الناس المشمولين بالربوبية، وفيها تكريم للمخاطب، وتذكير بعظمة الله، وإشعار بالقرب والحماية في مقام الحاجة.</li>
+                            </ul>
+                        </div>
+
+                        <details class="group mt-2">
+                            <summary class="flex items-center gap-2 cursor-pointer text-blue-600 dark:text-blue-400 font-semibold select-none outline-none">
+                                <svg class="w-5 h-5 transform transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                <h4 class="sub-heading inline-block m-0">تفاصيل لغوية متقدمة</h4>
+                            </summary>
+                            <div class="mt-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+                                <ul class="list-disc list-inside space-y-2">
+                                    <li><strong>كلمة "الرب":</strong> صفة مشبهة على وزن فَعْل. يقال: ربَّ الشيءَ يربُّه ربًّا إذا وليه وتعهده أو ملكه.</li>
+                                    <li><strong>كلمة "الناس":</strong> اسم جمع ليس له واحد من لفظه، فكلمة (إنسان) مفرد له من حيث المعنى لا اللفظ.</li>
+                                    <li><strong>أصل كلمة "الناس":</strong> المشهور أن أصلها (أُناس) حذفت همزتها تخفيفاً لكثرة الاستعمال (وتصغر على أُنَيْس). وقيل أصلها من (النوس) أي الحركة، قلبت واوها ألفاً على القياس.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Passage 2 -->
+                <article class="bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-8 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                    <div class="text-center mb-6">
+                        <span class="font-amiri quran-passage text-quran-red">﴿مَلِكِ النَّاسِ﴾</span>
+                    </div>
+                    
+                    <div class="flex flex-col gap-5 body-text">
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">المعنى</h4>
+                            <p class="text-gray-700 dark:text-gray-300">هو سبحانه مالكهم جميعًا، فالحاكم والمحكوم والملوك والعبيد كلهم سواء تحت ملكه.</p>
+                        </div>
+                        
+                        <details class="group mt-2">
+                            <summary class="flex items-center gap-2 cursor-pointer text-blue-600 dark:text-blue-400 font-semibold select-none outline-none">
+                                <svg class="w-5 h-5 transform transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                <h4 class="sub-heading inline-block m-0">تفاصيل لغوية متقدمة</h4>
+                            </summary>
+                            <div class="mt-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+                                <ul class="list-disc list-inside space-y-2">
+                                    <li><strong>الملك:</strong> على وزن فَعِل، وهي صيغة مبالغة من الملك، ومثلها (المليك).</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Passage 3 -->
+                <article class="bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-8 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                    <div class="text-center mb-6">
+                        <span class="font-amiri quran-passage text-quran-red">﴿إِلَهِ النَّاسِ﴾</span>
+                    </div>
+                    
+                    <div class="flex flex-col gap-5 body-text">
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">المعنى</h4>
+                            <p class="text-gray-700 dark:text-gray-300">الله هو المعبود الحق، الذي يجب أن يفرده الناس بالعبادة.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">البلاغة</h4>
+                            <ul class="list-disc list-inside space-y-3 text-gray-700 dark:text-gray-300">
+                                <li><strong>سر عدم وجود العطف:</strong> جاءت الصفات الثلاث بلا عاطف (الواو) للدلالة على لزوم هذه الصفات وعدم إمكان انفكاكها عن بعضها أبدًا في حق الله، وهذا ما يسمى بتعدد النعوت.</li>
+                                <li><strong>ترتيب الصفات:</strong> قُدمت (الربوبية) لعمومها لكل مربوب، وأُخرت (الألوهية) لأنها لا تكون إلا لمن وحّده، ووُسط (الملك) لأن الملك هو المتصرف المطاع، فربوبيته تستلزم ملكه، وملكه يستلزم ألوهيته.</li>
+                                <li><strong>تكرار لفظ الناس:</strong> تكرر الاسم الظاهر دون الإضمار لغرضين؛ الأول لفظي لجمال الصوت وتناسق الفواصل، والثاني معنوي وهو الإطناب في الأمور المحبوبة (الاستعاذة ومناجاة الله) وتأكيد مقام الهيبة.</li>
+                            </ul>
+                        </div>
+
+                        <details class="group mt-2">
+                            <summary class="flex items-center gap-2 cursor-pointer text-blue-600 dark:text-blue-400 font-semibold select-none outline-none">
+                                <svg class="w-5 h-5 transform transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                <h4 class="sub-heading inline-block m-0">تفاصيل لغوية متقدمة</h4>
+                            </summary>
+                            <div class="mt-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+                                <ul class="list-disc list-inside space-y-2">
+                                    <li><strong>الإله:</strong> صفة مشبهة على وزن فِعال، بمعنى مفعول (معبود). يقال: أَلِهَ يَأْلَهُ إلهةً وألوهةً وألوهيةً بمعنى عبد.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Passage 4 -->
+                <article class="bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-8 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                    <div class="text-center mb-6">
+                        <span class="font-amiri quran-passage text-quran-red">﴿مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ﴾</span>
+                    </div>
+                    
+                    <div class="flex flex-col gap-5 body-text">
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">المعنى</h4>
+                            <p class="text-gray-700 dark:text-gray-300">الاستعاذة من شر الشيطان الذي يلقي حديث السوء في النفس، والذي يتأخر ويهرب إذا ذُكر الله.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">معاني الكلمات</h4>
+                            <ul class="list-none space-y-2 text-gray-700 dark:text-gray-300">
+                                <li><strong>الوسواس:</strong> الموسوس، الذي يلقي حديث السوء.</li>
+                                <li><strong>الخناس:</strong> الذي يتأخر ويرجع، فهو يخنس وينهزم متى ذكر العبد ربه.</li>
+                            </ul>
+                        </div>
+                        
+                        <details class="group mt-2">
+                            <summary class="flex items-center gap-2 cursor-pointer text-blue-600 dark:text-blue-400 font-semibold select-none outline-none">
+                                <svg class="w-5 h-5 transform transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                <h4 class="sub-heading inline-block m-0">تفاصيل لغوية متقدمة</h4>
+                            </summary>
+                            <div class="mt-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+                                <ul class="list-disc list-inside space-y-2">
+                                    <li><strong>الوسواس:</strong> صفة مشبهة (مثل الثرثار والتمتام). وقيل اسم مصدر، لكن الراجح أنه صفة بمعنى (الموسوس) لعود وصف (الخناس) عليه.</li>
+                                    <li><strong>الخناس:</strong> صيغة مبالغة من خنس، يقال: خنس يخنس إذا تأخر.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+                <!-- Passage 5 -->
+                <article class="bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-8 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                    <div class="text-center mb-6">
+                        <span class="font-amiri quran-passage text-quran-red">﴿الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ﴾</span>
+                    </div>
+                    
+                    <div class="flex flex-col gap-5 body-text">
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">المعنى</h4>
+                            <p class="text-gray-700 dark:text-gray-300">بيان لمكان الوسوسة وأنها تقع في الصدور، أي في القلوب، بأشكال متعددة كالخواطر أو الكلام والتزيين.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">الفوائد الإيمانية والتربوية</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                                <li>بيان وجوب الحرص على سلامة القلب، لأن الشياطين تقصد الأصل، وإذا فسد القلب فسد الإنسان كله.</li>
+                                <li>التنبه لمحاولات إفساد أصل الدين، فالشيطان يركز على الأصول والقلوب.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Passage 6 -->
+                <article class="bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-8 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                    <div class="text-center mb-6">
+                        <span class="font-amiri quran-passage text-quran-red">﴿مِنَ الْجِنَّةِ وَالنَّاسِ﴾</span>
+                    </div>
+                    
+                    <div class="flex flex-col gap-5 body-text">
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">المعنى</h4>
+                            <p class="text-gray-700 dark:text-gray-300">الوسوسة تأتي من شياطين الجن ومن شياطين الإنس على حد سواء.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">معاني الكلمات</h4>
+                            <ul class="list-none space-y-2 text-gray-700 dark:text-gray-300">
+                                <li><strong>الجِنّة:</strong> شياطين الجن.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">البلاغة</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                                <li><strong>التدرج في بيان المستعاذ منه:</strong> بدأت الآيات بوصفه (الوسواس الخناس)، ثم عمله (يوسوس)، ثم ماهيته (الجنة والناس)، لإيقاظ المؤمن إلى كمال الاحتراز.</li>
+                                <li><strong>قصر الآيات:</strong> جاءت الفواصل قصيرة ومختومة بالسين المسبوقة بالألف، لتناسب سرعة واختصار مقام المستعيذ، ولتناسب معنى الوسوسة.</li>
+                                <li><strong>تقديم الجنة:</strong> لأنهم أصل الوسوسة، ولرعاية الفاصلة الصوتية.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-2">المناسبات والروابط</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                                <li><strong>العلاقة بالفاتحة:</strong> الفاتحة والناس هما أول وآخر سورة في المصحف، وكلتاهما اشتملت على إثبات الربوبية، والملك، والألوهية لله.</li>
+                                <li><strong>المقارنة مع سورة الفلق:</strong> في الفلق استعاذة بصفة واحدة من أربعة شرور (تضر الجسد غالباً)، وفي الناس استعاذة بثلاث صفات من شر واحد (الوسوسة)، مما يدل على عظم خطرها لأنها تفسد الدين والدنيا.</li>
+                            </ul>
+                        </div>
+                        
+                        <details class="group mt-2">
+                            <summary class="flex items-center gap-2 cursor-pointer text-blue-600 dark:text-blue-400 font-semibold select-none outline-none">
+                                <svg class="w-5 h-5 transform transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                <h4 class="sub-heading inline-block m-0">تفاصيل لغوية متقدمة</h4>
+                            </summary>
+                            <div class="mt-4 p-4 bg-gray-50 dark:bg-gray-800/50 rounded-xl border border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+                                <ul class="list-disc list-inside space-y-2">
+                                    <li><strong>اشتقاق الجن:</strong> يقال جَنَّ الشيءُ إذا استتر وخفي.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <hr class="border-t-2 border-gray-200 dark:border-gray-800">
+
+        <!-- Part Two: التصنيف الموضوعي -->
+        <section class="scroll-mt-36 flex flex-col gap-8 section-observer">
+            <h2 class="part-heading font-bold text-center text-gray-800 dark:text-gray-100 mb-4">التصنيف الموضوعي</h2>
+
+            <div class="flex flex-col gap-8">
+                <!-- المعاني -->
+                <div id="cat-meanings" class="scroll-mt-36 bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-8 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mb-6 border-b-2 border-blue-100 dark:border-blue-900 pb-2 inline-block">المعاني</h3>
+                    <ul class="flex flex-col gap-4 body-text text-gray-700 dark:text-gray-300">
+                        <li><strong>أعوذ:</strong> أعتصم وألتجئ.</li>
+                        <li><strong>الرب:</strong> المتعهد، والمربّي، والمالك.</li>
+                        <li><strong>الناس:</strong> اسم جمع يشمل البشر جميعًا أو طائفة منهم.</li>
+                        <li><strong>الملك:</strong> مالك جميع الناس، الحاكم والمحكوم.</li>
+                        <li><strong>الإله:</strong> المعبود الحق.</li>
+                        <li><strong>الوسواس:</strong> الموسوس الذي يلقي حديث السوء في النفس.</li>
+                        <li><strong>الخناس:</strong> الذي يتأخر ويرجع وينهزم إذا ذكر العبد ربه.</li>
+                        <li><strong>الجنة:</strong> شياطين الجن الذين استتروا وخفوا.</li>
+                    </ul>
+                </div>
+
+                <!-- الفضائل -->
+                <div id="cat-virtues" class="scroll-mt-36 bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-8 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mb-6 border-b-2 border-blue-100 dark:border-blue-900 pb-2 inline-block">الفضائل</h3>
+                    <ul class="flex flex-col gap-4 body-text text-gray-700 dark:text-gray-300">
+                        <li><strong>فضل السورة لعظم معانيها:</strong> سورة الناس من أقصر سور القرآن، ومع ذلك ثبت أنها أفضل من كثير من السور الطويلة، لأن العبرة بالمعاني لا بكثرة الألفاظ.</li>
+                    </ul>
+                </div>
+
+                <!-- الفوائد -->
+                <div id="cat-benefits" class="scroll-mt-36 bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-8 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mb-6 border-b-2 border-blue-100 dark:border-blue-900 pb-2 inline-block">الفوائد</h3>
+                    <ul class="flex flex-col gap-4 body-text text-gray-700 dark:text-gray-300">
+                        <li><strong>تحمل المسؤولية:</strong> مجيء الخطاب بالمفرد (قل أعوذ) يعوّد المسلم على تحمل مسؤولية نجاة نفسه وتحصينها.</li>
+                        <li><strong>الشعور بالقرب والطمأنينة:</strong> إضافة الرب إلى الناس تجعل المؤمن يحس بالقرب من ربه القادر على حمايته في مقام الحاجة.</li>
+                        <li><strong>دفع اليأس:</strong> وصف الشيطان بـ (الخناس) فيه إعانة للعبد؛ لعلمه بضعف الشيطان وإمكانية دفعه بذكر الله.</li>
+                        <li><strong>أهمية القلب:</strong> القلب أعظم ما يُحرص على سلامته، لأنه هدف الشيطان الأول، وبفساده يفسد الإنسان كله.</li>
+                        <li><strong>تعدد وسائل الوسوسة:</strong> الوسوسة لا تقتصر على حديث النفس، بل قد تكون بالكلام والنقاش والكتب والإعلام.</li>
+                        <li><strong>خطر شياطين الإنس:</strong> قد يكونون أعظم ضرراً من شياطين الجن، ويزداد فسادهم عند مواسم الخير.</li>
+                        <li><strong>خطورة إفساد الدين:</strong> الاستعاذة بثلاث صفات لله من الوسوسة تدل على شدة خطرها المفسد للدين، مقارنة بأضرار الجسد.</li>
+                    </ul>
+                </div>
+
+                <!-- المباحث العقدية -->
+                <div id="cat-creed" class="scroll-mt-36 bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-8 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mb-6 border-b-2 border-blue-100 dark:border-blue-900 pb-2 inline-block">المباحث العقدية</h3>
+                    <ul class="flex flex-col gap-4 body-text text-gray-700 dark:text-gray-300">
+                        <li><strong>إثبات أنواع التوحيد:</strong> إثبات الربوبية (رب الناس)، والملك (ملك الناس)، والألوهية (إله الناس)، وأن هذه الصفات متلازمة لا تنفك عن الله سبحانه.</li>
+                        <li><strong>الإيمان بالجن:</strong> إثبات وجود الجن والشياطين وتأثيرهم على الإنسان من خلال الوسوسة في الصدور.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <hr class="border-t-2 border-gray-200 dark:border-gray-800">
+
+        <!-- Part Three: النص كاملًا -->
+        <section id="part-3" class="scroll-mt-36 flex flex-col gap-8 section-observer">
+            <h2 class="part-heading font-bold text-center text-gray-800 dark:text-gray-100 mb-4">النص كاملًا</h2>
+            
+            <div class="bg-card-light dark:bg-card-dark rounded-2xl p-6 sm:p-10 shadow-soft dark:shadow-soft-dark border border-gray-100 dark:border-gray-800">
+                <div class="original-text text-gray-800 dark:text-gray-200 leading-relaxed flex flex-col gap-5">
+                    
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-2">مقدمة</h3>
+                    <p>بسم الله الرحمن الرحيم</p>
+                    <p>اللهم صلِّ وسلم على نبينا محمد، وعلى آله وأصحابه أجمعين.</p>
+                    <p>فحيّاكم الله وبيّاكم في لقاء جديد من لقاءات هذا الاجتماع في رياض كتاب ربنا سبحانه وتعالى.</p>
+                    <p>نحن في مساء يوم الأحد السادس عشر من شهر ذي القعدة، من سنة سبع وأربعين وأربعمائة وألف.</p>
+                    <p>انتهينا ـ بحمد الله ـ من الكلام على ما تيسّر من سورة الفاتحة، مع وقفات لغوية وتأملات يسيرة، لننتقل ـ إن شاء الله تعالى ـ ابتداءً من هذا الدرس إلى سورة الناس، ثم بعد ذلك نعود إلى آخر جزء عمَّ، فنبدأ بالناس، ثم الفلق، ثم الإخلاص، وهكذا حتى نصل إلى سورة النبأ.</p>
+                    <p>فاليوم ـ إن شاء الله ـ سيكون الكلام على سورة الناس، وما تيسّر من التأملات اللغوية فيها.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">أشهر الأخطاء في قراءة سورة الناس</h3>
+                    <p>من أشهر الأخطاء في السورة:</p>
+                    <p>قوله تعالى: <span class="font-amiri text-quran-red text-xl">﴿مَلِكِ النَّاسِ﴾</span>، فلم يأتِ باتفاق القراء فيها إلا بحذف الألف: <strong>مَلِك</strong>، ولم تُقرأ: مالك، كما جاء ذلك في سورة الفاتحة.</p>
+                    <p>ومن ذلك: <strong>الوسواس</strong> بفتح الواو، وليس بكسرها.</p>
+                    <p>ومن ذلك قوله تعالى: <span class="font-amiri text-quran-red text-xl">﴿مِنَ الْجِنَّةِ وَالنَّاسِ﴾</span>، فهي <strong>الجِنَّة</strong> بالكسر، بمعنى الجن، وليست الجَنَّة، وقد يخلط بعض الناس بينهما بسبب القرب الصوتي.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">معنى قوله تعالى: ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ﴾</h3>
+                    <p>يقول سبحانه وتعالى:</p>
+                    <p class="font-amiri text-quran-red text-2xl text-center my-4">﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ﴾</p>
+                    <p>فـ <strong>أعوذ</strong> ـ كما سبق ـ بمعنى: أعتصم وألتجئ، ويجتمع في ذلك معنى الاعتصام والالتجاء.</p>
+                    <p>وقوله: <span class="font-amiri text-quran-red text-xl">﴿بِرَبِّ النَّاسِ﴾</span>:</p>
+                    <p>كلمة <strong>الرب</strong> صفة مشبهة على وزن فَعْل، والرب في اللغة هو: المتعهد، والمربّي، والمالك.</p>
+                    <p>ولهذا يقال: ربَّ الشيءَ يربُّه ربًّا إذا وليه وتعهده، وكذلك إذا ملكه.</p>
+                    <p>فهو ربٌّ، والشيء مربوب وربيب.</p>
+                    <p>ولهذا تستعمل الكلمة مع الله عز وجل، وتستعمل مع الخلق، فيقال: فلان رب البيت ونحو ذلك.</p>
+                    <p>أما <strong>الرب</strong> مع الله سبحانه وتعالى، فإنها تجمع المعاني الثلاثة:</p>
+                    <ul class="list-disc list-inside px-4">
+                        <li>الخلق</li>
+                        <li>الملك</li>
+                        <li>التدبير</li>
+                    </ul>
+                    <p>فهو سبحانه الخالق الذي خلق من العدم، وهو المالك، وهو المدبر الذي يربي عباده بنعمه.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">معنى كلمة الناس</h3>
+                    <p>وقوله تعالى: <span class="font-amiri text-quran-red text-xl">﴿النَّاسِ﴾</span>:</p>
+                    <p>هذا اسم جمع، واسم الجمع هو: ما دل على جمع، وليس له واحد من لفظه.</p>
+                    <p>فإذا قيل: إن كلمة <strong>إنسان</strong> مفرد له، نقول: لا، فـ إنسان ليست من لفظ الناس، وإنما هي مفرد له من حيث المعنى.</p>
+                    <p>ولهذا قالوا: اسم جمع ليس له واحد من لفظه.</p>
+                    <p>وهو يطلق على:</p>
+                    <ul class="list-disc list-inside px-4">
+                        <li>جميع البشر</li>
+                        <li>أو على طائفة منهم</li>
+                    </ul>
+                    <p>وقد جاء الاستعمالان في هذه السورة.</p>
+                    <p>ففي قوله: <span class="font-amiri text-quran-red text-xl">﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ﴾</span></p>
+                    <p>المراد بالناس هنا: جميع الناس، الصالح والطالح.</p>
+                    <p>وقد يطلق على طائفة منهم، كما في قوله: <span class="font-amiri text-quran-red text-xl">﴿مِنَ الْجِنَّةِ وَالنَّاسِ﴾</span></p>
+                    <p>أي: شياطين الجن والإنس.</p>
+                    <p>لكن أكثر ما يطلق عند التخصيص على فضلاء البشر، كما في قوله تعالى:</p>
+                    <p class="font-amiri text-evidence-blue text-xl text-center my-2">﴿وَإِذَا قِيلَ لَهُمْ آمِنُوا كَمَا آمَنَ النَّاسُ﴾</p>
+                    <p>فالناس هنا المراد بهم: المؤمنون العقلاء الذين عرفوا الحق واتبعوه.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">أصل كلمة الناس</h3>
+                    <p>المشهور عند العلماء أن كلمة <strong>الناس</strong> أصلها: أُناس، ثم حذفت الهمزة منها تخفيفًا لكثرة الاستعمال.</p>
+                    <p>كما قالوا في الإله والله.</p>
+                    <p>فالجمهور على أن اسم <strong>الله</strong> أصله: الإله، ثم حذفت الهمزة فصار: الله.</p>
+                    <p>ولذلك نجد أن العرب عندما تصغّر كلمة الناس تقول: أُنَيْس، فعادت الهمزة؛ دلالة على أنها كانت موجودة ثم حذفت.</p>
+                    <p>وعلى ذلك، فالناس مأخوذة من <strong>الأنس</strong>، كالإنس والإنسان، فكل ذلك من الأنس.</p>
+                    <p>وقيل: بل الناس لها اشتقاق آخر، وهو من <strong>النوس</strong>.</p>
+                    <p>يقال: ناس الشيء ينوس نوسًا إذا تحرك.</p>
+                    <p>فعلى ذلك يكون أصل الناس من النوس، ثم قلبت الواو ألفًا على القياس.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">لماذا جاء الخطاب بصيغة المفرد؟</h3>
+                    <p>الأصل في الخطاب أن يكون موجهًا للنبي صلى الله عليه وسلم، كهذه الآية:</p>
+                    <p class="font-amiri text-quran-red text-xl text-center my-2">﴿قُلْ أَعُوذُ﴾</p>
+                    <p>أي: أيها الرسول، قل: أعوذ.</p>
+                    <p>وأمته تبع له في ذلك.</p>
+                    <p>فإن قيل: لماذا جاء اللفظ في هذه السورة ـ وهي من المعوذات التي يتعوذ بها كل مسلم ـ بصيغة المفرد: <span class="font-amiri text-quran-red text-xl">﴿قُلْ أَعُوذُ﴾</span>، ولم يأتِ بصيغة الجمع: قل نعوذ؟</p>
+                    <p>فلعل السبب في ذلك أن يستشعر المؤمن أنه مخاطب بهذا القرآن، يقول له ربه: قل، فيقول: سمعت وأطعت.</p>
+                    <p>فعليه حينئذ أن يلتجئ بنفسه إلى الله، فهذه مهمته الخاصة، وهذه مسؤوليته الملقاة على عاتقه.</p>
+                    <p>فإذا قيل له: قل، أي: أنت أيها المخاطب، أيها المؤمن، أيها العبد.</p>
+                    <p>ثم يطيع فيقول: أعوذ، أي: أنا المتكلم.</p>
+                    <p>فيعتاد المسلم تحمل مسؤولية نجاة نفسه وتحصينها.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">لماذا أضيف الرب إلى الناس؟</h3>
+                    <p>عندما ننظر إلى قوله تعالى:</p>
+                    <p class="font-amiri text-quran-red text-xl text-center my-2">﴿رَبِّ النَّاسِ﴾</p>
+                    <p>ونسأل: لماذا أضيف الرب هنا إلى الناس، مع أنه سبحانه رب كل المخلوقات؟</p>
+                    <p>فلعل السبب في ذلك أن يستشعر المخاطب في قوله: <strong>قل</strong>، والمتكلم في قوله: <strong>أعوذ</strong>، أنه أحد هؤلاء الناس الذين لا يعدّون ولا يحصَون.</p>
+                    <p>فما بالك لو أضيفت إليهم بقية المخلوقات؟</p>
+                    <p>وهذا يذكّر المؤمن بعظمة ربه، رب الناس ورب المخلوقات كلها.</p>
+                    <p>وفي هذه الإضافة أيضًا تكريم للمخاطب؛ فقد خصهم سبحانه بالإضافة إليه لشرفهم.</p>
+                    <p>وفي الإضافة كذلك ملحظ آخر جميل في قوله:</p>
+                    <ul class="list-none px-4 font-bold">
+                        <li>رب الناس</li>
+                        <li>ملك الناس</li>
+                        <li>إله الناس</li>
+                    </ul>
+                    <p>فهي تجعل المؤمن يحس بالقرب من ربه القادر على حمايته في مقام العياذ والحاجة.</p>
+                    <p>فهو ربه، وملكه، وإلهه.</p>
+                    <p>وإذا التجأ الإنسان، فإنما يلتجئ إلى من يستطيع حمايته ومساعدته.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">معنى قوله تعالى: ﴿مَلِكِ النَّاسِ﴾</h3>
+                    <p>ثم قال سبحانه وتعالى:</p>
+                    <p class="font-amiri text-quran-red text-2xl text-center my-4">﴿مَلِكِ النَّاسِ﴾</p>
+                    <p><strong>الملك</strong> على وزن فَعِل، وهي صيغة مبالغة من الملك.</p>
+                    <p>ومثلها: <strong>المليك</strong>.</p>
+                    <p>والمعنى: أنه مالكهم.</p>
+                    <p>فإن قيل: لماذا ذكر أنه سبحانه ملك الناس، مع أن ذلك داخل في ربوبيته؟</p>
+                    <p>فالجواب: للتأكيد على أنه مالك لجميع الناس:</p>
+                    <ul class="list-disc list-inside px-4">
+                        <li>الحاكم والمحكوم</li>
+                        <li>الملوك والعبيد</li>
+                    </ul>
+                    <p>كلهم سواء في ذلك تحت ملكه سبحانه وتعالى.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">معنى قوله تعالى: ﴿إِلَهِ النَّاسِ﴾</h3>
+                    <p>ثم قال سبحانه:</p>
+                    <p class="font-amiri text-quran-red text-2xl text-center my-4">﴿إِلَهِ النَّاسِ﴾</p>
+                    <p><strong>الإله</strong>: صفة مشبهة على وزن فِعال، بمعنى: معبود.</p>
+                    <p>أي: مألوه.</p>
+                    <p>يقال: أَلِهَ يَأْلَهُ إلهةً وألوهةً وألوهيةً، بمعنى: عبد.</p>
+                    <p>فالله هو المعبود الحق، الذي يجب أن يفرده الناس بالعبادة.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">سر عدم وجود العطف بين الصفات</h3>
+                    <p>فإن قيل: لماذا جاءت هذه الآيات الثلاث بلا عاطف؟</p>
+                    <p>فلم يقل:</p>
+                    <ul class="list-none px-4 font-bold">
+                        <li>ورب الناس</li>
+                        <li>وملك الناس</li>
+                        <li>وإله الناس</li>
+                    </ul>
+                    <p>فالجواب: أن هذا يسمى التعدد.</p>
+                    <p>فإذا صرحنا بالعاطف فهذا أسلوب العطف، كقولك: محمد كاتب وشاعر.</p>
+                    <p>أما إذا قلت: محمد كاتب شاعر.</p>
+                    <p>فهذا تعدد للنعوت دون عطف.</p>
+                    <p>وعدم ذكر العاطف يدل على اتصاف الموصوف بهذه الصفات جميعًا على وجه اللزوم، بحيث لا يتصور انفكاك بعضها عن بعض.</p>
+                    <p>فالله سبحانه لا ينفك عن هذه الصفات أبدًا.</p>
+                    <p>أما العطف، فقد يشعر بإمكان الانفصال بين الأوصاف في بعض الأحوال.</p>
+                    <p>ولهذا فهذه الصفات:</p>
+                    <ul class="list-disc list-inside px-4">
+                        <li>الربوبية</li>
+                        <li>الملك</li>
+                        <li>الألوهية</li>
+                    </ul>
+                    <p>ليست شيئًا واحدًا، وليست تكرارًا محضًا، بل كل صفة لها معناها الخاص.</p>
+                    <p>فاستعاذ العبد بالله مستشعرًا مجموع هذه الصفات المتغايرة، وكأنها صفة واحدة لاجتماعها في موصوف واحد، وهو الله سبحانه وتعالى.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">ترتيب الصفات الثلاث</h3>
+                    <p>نلحظ أنه قدم الربوبية: <span class="font-amiri text-quran-red text-xl">﴿رَبِّ النَّاسِ﴾</span> لعمومها وشمولها لكل مربوب.</p>
+                    <p>وأخر الألوهية: <span class="font-amiri text-quran-red text-xl">﴿إِلَهِ النَّاسِ﴾</span> لأن الألوهية لا تكون إلا لمن عبده ووحّده.</p>
+                    <p>أما الكافر، فقد جحد ألوهية الله واتخذ إلهًا غيره.</p>
+                    <p>ووسط بينهما صفة الملك: <span class="font-amiri text-quran-red text-xl">﴿مَلِكِ النَّاسِ﴾</span> لأن الملك هو المتصرف المطاع.</p>
+                    <p>فربوبيته تستلزم ملكه، وملكه يستلزم ألوهيته.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">لماذا تكرر لفظ الناس؟</h3>
+                    <p>فإن قيل: المعروف في اللغة أن الاسم إذا تقدم ثم ذكر مرة أخرى، فإنه يذكر بضميره.</p>
+                    <p>فتقول: جاء محمد فأكرمته.</p>
+                    <p>ولا تقول: جاء محمد فأكرمت محمدًا.</p>
+                    <p>فلماذا قيل: رب الناس، ملك الناس، إله الناس</p>
+                    <p>ولم يقل: ربهم، ملكهم، إلههم</p>
+                    <p>فالجواب: أن هذا لغرضين:</p>
+                    <p><strong>أولًا: الغرض اللفظي</strong></p>
+                    <p>وهو ما فيه من جمال صوتي وتناسق للفواصل.</p>
+                    <p>فقولنا: <span class="font-amiri text-quran-red text-xl">﴿رَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ﴾</span></p>
+                    <p>أجمل وأوقع من قولنا: ربهم ملكهم إلههم.</p>
+                    <p><strong>ثانيًا: الغرض المعنوي</strong></p>
+                    <p>ففيه إطناب في المحبوب، وهو الاستعاذة بالله.</p>
+                    <p>ومن البلاغة أن يطيل الإنسان في الأمور المحبوبة.</p>
+                    <p>كما في قصة موسى عليه السلام، حين سأله ربه عن العصا، فكان يكفي أن يقول: هي عصاي.</p>
+                    <p>لكنه أطال فقال: <span class="font-amiri text-evidence-blue text-xl">﴿هِيَ عَصَايَ أَتَوَكَّأُ عَلَيْهَا وَأَهُشُّ بِهَا عَلَى غَنَمِي وَلِيَ فِيهَا مَآرِبُ أُخْرَى﴾</span></p>
+                    <p>لأن الكلام مع الله محبوب إليه.</p>
+                    <p>ومن المقاصد أيضًا: تأكيد ربوبية الله وملكه وألوهيته في مقام الهيبة.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">قوله تعالى: ﴿مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ﴾</h3>
+                    <p>ثم قال سبحانه:</p>
+                    <p class="font-amiri text-quran-red text-2xl text-center my-4">﴿مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ﴾</p>
+                    <p><strong>الوسواس</strong> ـ بفتح الواو ـ صفة مشبهة بمعنى: الموسوس.</p>
+                    <p>مثل: الثرثار، التمتام</p>
+                    <p>فالوسواس هو الذي يلقي حديث السوء في النفس.</p>
+                    <p>وقيل: إن الوسواس اسم مصدر، بمعنى الوسوسة نفسها.</p>
+                    <p>لكن الراجح ـ والله أعلم ـ أن المراد: الموسوس.</p>
+                    <p>ويرجح ذلك وصفه بالخناس.</p>
+                    
+                    <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mt-4">معنى الخناس</h4>
+                    <p><strong>الخناس</strong>: صيغة مبالغة من خنس.</p>
+                    <p>يقال: خنس يخنس إذا تأخر ورجع.</p>
+                    <p>فهو يخنس إذا ذكر العبد ربه.</p>
+                    <p>وجاء عن ابن عباس رضي الله عنهما: <br>
+                    <span class="text-gray-600 dark:text-gray-400 italic">“الشيطان جاثم على قلب ابن آدم، فإذا سها وغفل وسوس، وإذا ذكر الله خنس.”</span></p>
+                    <p>وفي وصفه بالخناس إعانة عظيمة للعبد؛ لأنه يعلم أن دفعه ممكن.</p>
+                    <p>فالشيطان ضعيف، يخنس بذكر الله والاستقامة على أمره.</p>
+                    <p>لكن المعركة معه طويلة لا تنتهي إلا بالموت.</p>
+                    <p>فإذا غفل العبد وسوس له، وإذا ذكر الله خنس.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">قوله تعالى: ﴿الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ﴾</h3>
+                    <p class="font-amiri text-quran-red text-2xl text-center my-4">﴿الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ﴾</p>
+                    <p>هذا بيان لمكان الوسوسة.</p>
+                    <p>فالوسوسة تكون في صدور الناس، أي: في قلوبهم.</p>
+                    <p>والقلب أعظم ما يحرص المسلم على سلامته، وأعظم ما يحرص الشيطان على إفساده.</p>
+                    <p>قال تعالى: <span class="font-amiri text-evidence-blue text-xl">﴿يَوْمَ لَا يَنْفَعُ مَالٌ وَلَا بَنُونَ ۝ إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾</span></p>
+                    <p>وقال النبي صلى الله عليه وسلم: <br>
+                    <span class="text-gray-600 dark:text-gray-400 italic">«أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً، إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ، وَإِذَا فَسَدَتْ فَسَدَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ».</span></p>
+                    <p>فالشياطين يقصدون الأصل، لأن فساد القلب يفسد الإنسان كله.</p>
+                    <p>وفي الآية:</p>
+                    <ul class="list-disc list-inside px-4">
+                        <li>وجوب الحرص على سلامة القلب</li>
+                        <li>والتنبه لمحاولات إفساد أصل الدين</li>
+                    </ul>
+                    <p>فأهل الضلال كثيرًا ما يناقشون أصول الدين، لا المسائل اليسيرة.</p>
+
+                    <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mt-4">أشكال الوسوسة</h4>
+                    <p>الوسوسة على أشكال.</p>
+                    <p>وأصلها في اللغة: الصوت الخفي، كحديث النفس والخواطر.</p>
+                    <p>وهذا أكثر ما يكون من شياطين الجن.</p>
+                    <p>لكنها قد تكون أيضًا:</p>
+                    <ul class="list-disc list-inside px-4">
+                        <li>بالكلام</li>
+                        <li>والنقاش</li>
+                        <li>والتزيين</li>
+                        <li>والكتب</li>
+                        <li>والتسجيلات الصوتية والمرئية</li>
+                    </ul>
+                    <p>حتى يقع الباطل في قلب العبد.</p>
+                    <p>وقد تكون من شياطين الإنس وشياطين الجن جميعًا.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">قوله تعالى: ﴿مِنَ الْجِنَّةِ وَالنَّاسِ﴾</h3>
+                    <p>ثم قال سبحانه:</p>
+                    <p class="font-amiri text-quran-red text-2xl text-center my-4">﴿مِنَ الْجِنَّةِ وَالنَّاسِ﴾</p>
+                    <p>أي: من شياطين الجن وشياطين الإنس.</p>
+                    <p>فـ <strong>الجِنَّة</strong> هنا بمعنى الجن.</p>
+                    <p>ويقال: جن الشيء إذا استتر وخفي.</p>
+                    <p>وشياطين الإنس أعظم ضررًا من شياطين الجن في كثير من الأحوال.</p>
+                    <p>فالجن يذهبون بذكر الله، أما شياطين الإنس فقد يزداد فسادهم عند مواسم الخير.</p>
+                    <p>وقد قدمت الجنة هنا لأنهم أصل الوسوسة.</p>
+                    <p>كما أن في ذلك مراعاة للفاصلة والجمال الصوتي.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">التدرج في بيان المستعاذ منه</h3>
+                    <p>الآيات تدرجت في بيان المستعاذ منه:</p>
+                    <ul class="list-none px-4">
+                        <li>أولًا: وصفته <span class="font-amiri text-quran-red text-xl">﴿الْوَسْوَاسِ الْخَنَّاسِ﴾</span></li>
+                        <li>ثم عمله <span class="font-amiri text-quran-red text-xl">﴿الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ﴾</span></li>
+                        <li>ثم ماهيته <span class="font-amiri text-quran-red text-xl">﴿مِنَ الْجِنَّةِ وَالنَّاسِ﴾</span></li>
+                    </ul>
+                    <p>فأيقظت المؤمن إلى كمال الاحتراز منه.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">قِصر الآيات ومناسبتها للمعنى</h3>
+                    <p>نلحظ أن آيات السورة قصيرة، وهذا مناسب لمعنى الاستعاذة.</p>
+                    <p>فالمستعيذ لا يحتاج إلى الإطالة، بل يناسب حاله الاختصار.</p>
+                    <p>كما أن الفواصل مختومة بالسين المسبوقة بالألف: <strong>الناس، الخناس، الناس</strong></p>
+                    <p>فجاءت مناسبة لمعنى الوسوسة.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">العلاقة بين سورة الناس والفاتحة</h3>
+                    <p>ذكر الشيخ محمد بن عبد الله في تفسير له ملحظًا جميلًا، وهو أن سورة الناس اشتملت على:</p>
+                    <ul class="list-disc list-inside px-4">
+                        <li>الربوبية</li>
+                        <li>الملك</li>
+                        <li>الألوهية</li>
+                    </ul>
+                    <p>كما اشتملت الفاتحة على ذلك:</p>
+                    <ul class="list-none px-4">
+                        <li><span class="font-amiri text-evidence-blue text-xl">﴿رَبِّ الْعَالَمِينَ﴾</span></li>
+                        <li><span class="font-amiri text-evidence-blue text-xl">﴿مَالِكِ يَوْمِ الدِّينِ﴾</span></li>
+                        <li><span class="font-amiri text-evidence-blue text-xl">﴿إِيَّاكَ نَعْبُدُ﴾</span></li>
+                    </ul>
+                    <p>وهما أول سورة وآخر سورة في المصحف.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">المقارنة بين سورة الفلق وسورة الناس</h3>
+                    <p>في سورة الفلق، يستعيذ المؤمن بصفة واحدة: <span class="font-amiri text-evidence-blue text-xl">﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾</span></p>
+                    <p>من أربعة أشياء:</p>
+                    <ul class="list-disc list-inside px-4">
+                        <li>شر ما خلق</li>
+                        <li>شر الغاسق</li>
+                        <li>شر النفاثات</li>
+                        <li>شر الحاسد</li>
+                    </ul>
+                    <p>أما في سورة الناس، فيستعيذ بثلاث صفات:</p>
+                    <ul class="list-none px-4 font-bold">
+                        <li>رب الناس</li>
+                        <li>ملك الناس</li>
+                        <li>إله الناس</li>
+                    </ul>
+                    <p>من شيء واحد، وهو الوسوسة.</p>
+                    <p>وذلك لعظم خطرها؛ لأن ما في سورة الفلق غالبًا يضر الجسد، أما الوسوسة فقد تفسد الدين والدنيا معًا.</p>
+
+                    <h3 class="section-heading font-bold text-blue-700 dark:text-blue-400 mt-6">العبرة بالمعاني لا بكثرة الألفاظ</h3>
+                    <p>سورة الناس والفلق والإخلاص من أقصر سور القرآن، ومع ذلك ثبت في الأحاديث الصحيحة أنها أفضل من كثير من السور الطويلة.</p>
+                    <p>فالعبرة بالمعاني، لا بكثرة الألفاظ.</p>
+                    <p>نسأل الله عز وجل أن يقينا وإياكم والمسلمين شر وساوس الشياطين، وأن يلهمنا رشدنا، إنه على كل شيء قدير.</p>
+
+                    <div class="bg-gray-100 dark:bg-gray-800 rounded-xl p-6 mt-8">
+                        <h4 class="sub-heading font-bold text-gray-800 dark:text-gray-200 mb-4">ملخص الأفكار الرئيسة</h4>
+                        <ol class="list-decimal list-inside space-y-2 text-gray-700 dark:text-gray-300">
+                            <li>بيان أشهر الأخطاء في قراءة سورة الناس.</li>
+                            <li>معنى الاستعاذة في قوله: ﴿أعوذ﴾.</li>
+                            <li>شرح معاني: الربوبية، الملك، الألوهية.</li>
+                            <li>توضيح معنى كلمة الناس وأصل اشتقاقها.</li>
+                            <li>الحكمة من تكرار لفظ الناس وعدم الإتيان بالضمير.</li>
+                            <li>بيان بلاغة ترتيب الصفات الثلاث: رب الناس، ملك الناس، إله الناس.</li>
+                            <li>معنى الوسواس والخناس.</li>
+                            <li>أثر ذكر الله في طرد الوسوسة.</li>
+                            <li>بيان أن الوسوسة تكون من شياطين الجن والإنس.</li>
+                            <li>أهمية سلامة القلب وخطورة إفساده.</li>
+                            <li>التدرج البلاغي في وصف المستعاذ منه.</li>
+                            <li>مناسبة قصر الآيات لمعنى الاستعاذة.</li>
+                            <li>المقارنة بين سورتي الفلق والناس.</li>
+                            <li>التأكيد على أن العبرة في القرآن بالمعاني لا بطول السور.</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Theme Management (Light/Dark)
+            const htmlClass = document.documentElement.classList;
+            const btnTheme = document.getElementById('btn-theme');
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+
+            const applyTheme = (theme) => {
+                if (theme === 'dark') {
+                    htmlClass.add('dark');
+                    iconSun.classList.remove('hidden');
+                    iconMoon.classList.add('hidden');
+                } else {
+                    htmlClass.remove('dark');
+                    iconSun.classList.add('hidden');
+                    iconMoon.classList.remove('hidden');
+                }
+            };
+
+            const storedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (storedTheme) {
+                applyTheme(storedTheme);
+            } else if (prefersDark) {
+                applyTheme('dark');
+            }
+
+            btnTheme.addEventListener('click', () => {
+                if (htmlClass.contains('dark')) {
+                    applyTheme('light');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    applyTheme('dark');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+
+            // 2. Font Size Management
+            let fontScale = parseFloat(localStorage.getItem('fontScale')) || 1;
+            const rootHtml = document.documentElement;
+            
+            const updateFontScale = (scale) => {
+                // Limit scale between 0.8 and 1.5
+                scale = Math.max(0.8, Math.min(scale, 1.5));
+                fontScale = scale;
+                // Default base is 16px, adjust percentage
+                rootHtml.style.fontSize = (scale * 100) + '%';
+                localStorage.setItem('fontScale', scale);
+            };
+
+            // Initialize font scale
+            updateFontScale(fontScale);
+
+            document.getElementById('btn-font-inc').addEventListener('click', () => updateFontScale(fontScale + 0.1));
+            document.getElementById('btn-font-dec').addEventListener('click', () => updateFontScale(fontScale - 0.1));
+            document.getElementById('btn-font-reset').addEventListener('click', () => updateFontScale(1));
+
+            // 3. Details Toggle
+            const btnDetails = document.getElementById('btn-details');
+            const detailsElements = document.querySelectorAll('details');
+            let isDetailsOpen = localStorage.getItem('detailsOpen') === 'true';
+
+            const updateDetailsState = (open) => {
+                detailsElements.forEach(detail => detail.open = open);
+                if(open) {
+                    btnDetails.classList.add('bg-blue-100', 'dark:bg-blue-900');
+                    btnDetails.classList.remove('hover:bg-gray-200', 'dark:hover:bg-gray-700');
+                } else {
+                    btnDetails.classList.remove('bg-blue-100', 'dark:bg-blue-900');
+                    btnDetails.classList.add('hover:bg-gray-200', 'dark:hover:bg-gray-700');
+                }
+            };
+
+            // Initialize details state
+            updateDetailsState(isDetailsOpen);
+
+            btnDetails.addEventListener('click', () => {
+                isDetailsOpen = !isDetailsOpen;
+                updateDetailsState(isDetailsOpen);
+                localStorage.setItem('detailsOpen', isDetailsOpen);
+            });
+
+            // 4. Active Navigation Highlight (Intersection Observer)
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.scroll-mt-36');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-150px 0px -40% 0px',
+                threshold: 0
+            };
+
+            const observerCallback = (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const currentId = entry.target.id;
+                        navLinks.forEach(link => {
+                            link.classList.remove('active-nav-link');
+                            if (link.getAttribute('href') === `#${currentId}`) {
+                                link.classList.add('active-nav-link');
+                                // Ensure active nav item is visible in mobile scroll
+                                link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                            }
+                        });
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
